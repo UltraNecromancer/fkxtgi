@@ -1,0 +1,15 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+.env
+*.db
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+dist/
+.idea/
+.vscode/
+# 本地验证脚本产生的临时目录
+.verify*/
+.shot/
+.preview/

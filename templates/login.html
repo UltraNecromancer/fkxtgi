@@ -1,0 +1,98 @@
+<!-- 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 - 合约AI量化系统</title>
+  <link rel="icon" href="/static/favicon.ico" sizes="any">
+  <link href="/static/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/vendor/bootstrap/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(0, 255, 136, 0.12), transparent 38%),
+        radial-gradient(circle at bottom right, rgba(0, 168, 96, 0.10), transparent 34%),
+        linear-gradient(150deg, #040605 0%, #070b09 50%, #0a110d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      border: 1px solid rgba(0, 255, 136, 0.18);
+      background: rgba(9, 16, 12, 0.94);
+      color: #a9c9b7;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+    }
+    .brand-badge {
+      width: 56px;
+      height: 56px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #00ff88, #00b864);
+      color: #00160c;
+      font-size: 1.4rem;
+    }
+    .form-control {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(0, 255, 136, 0.16);
+      color: #e6fff1;
+    }
+    .form-control:focus {
+      background: rgba(255, 255, 255, 0.06);
+      color: #e6fff1;
+      border-color: #00ff88;
+      box-shadow: 0 0 0 0.2rem rgba(0, 255, 136, 0.18);
+    }
+    .form-control::placeholder {
+      color: #74907f;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #00ff88, #00b864);
+      border: none;
+      color: #00160c;
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #4dffab, #00d476);
+      color: #00160c;
+    }
+  </style>
+</head>
+<body>
+  <div class="card login-card rounded-4">
+    <div class="card-body p-4 p-md-5">
+      <div class="text-center mb-4">
+        <div class="brand-badge mb-3"><i class="bi bi-robot"></i></div>
+        <h3 class="mb-1">PointPivot</h3>
+        <p class="text-secondary mb-0">合约AI量化系统</p>
+      </div>
+
+      {% if error %}
+      <div class="alert alert-danger py-2" role="alert">{{ error }}</div>
+      {% endif %}
+
+      <form method="post" action="/login">
+        <input type="hidden" name="next" value="{{ next }}">
+        <div class="mb-3">
+          <label class="form-label">用户名</label>
+          <input name="username" class="form-control form-control-lg" placeholder="请输入用户名" required autofocus>
+        </div>
+        <div class="mb-4">
+          <label class="form-label">密码</label>
+          <input name="password" type="password" class="form-control form-control-lg" placeholder="请输入密码" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg w-100">
+          <i class="bi bi-box-arrow-in-right"></i> 登录系统
+        </button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
